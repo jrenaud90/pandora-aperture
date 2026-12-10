@@ -3,6 +3,9 @@
 # Third-party
 import numpy as np
 
+# numpy 2.0 renamed trapz to trapezoid, and numpy 2.4 removed trapz.
+trapezoid = getattr(np, "trapezoid", None) or np.trapz
+
 
 def interpfunc(l, lp, PSF0):
     """Interpolation function.

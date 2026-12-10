@@ -18,6 +18,7 @@ from . import NIRDAReference, VISDAReference, config
 from .docstrings import add_docstring
 from .fits import FITSMixins
 from .prf import PRF, DispersedPRF, SpatialPRF
+from .utils import trapezoid
 
 
 @add_docstring(parameters=["prf", "wcs", "time", "user_cat"])
@@ -549,7 +550,7 @@ class DispersedSkyScene(SkyScene):
                 self.prf.trace_row.value
             )
         )
-        self._spectrum_norm /= np.trapz(
+        self._spectrum_norm /= trapezoid(
             self._spectrum_norm, self.prf.trace_row.value
         )
         self._check_user_cat()

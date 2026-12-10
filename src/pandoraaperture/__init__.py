@@ -8,8 +8,10 @@ from rich.console import Console  # noqa: E402
 from rich.logging import RichHandler  # noqa: E402
 
 PACKAGEDIR = os.path.abspath(os.path.dirname(__file__))
-DOCSDIR = "/".join(PACKAGEDIR.split("/")[:-2]) + "/docs/"
-TESTDIR = "/".join(PACKAGEDIR.split("/")[:-2]) + "/tests/"
+# Repository folders, found with os.path so they work on Windows too.
+_REPODIR = os.path.dirname(os.path.dirname(PACKAGEDIR))
+DOCSDIR = os.path.join(_REPODIR, "docs") + os.sep
+TESTDIR = os.path.join(_REPODIR, "tests") + os.sep
 PANDORASTYLE = glob(f"{PACKAGEDIR}/data/pandora.mplstyle")
 
 # Standard library
